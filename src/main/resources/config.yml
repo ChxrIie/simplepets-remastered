@@ -1,0 +1,208 @@
+# -----------------------------------------------------------------------------
+# COMMANDS
+# -----------------------------------------------------------------------------
+# /pet (or /pets)           -> Open the Pet Manager GUI
+# /pet give <player> <id>   -> Give a pet to a player
+# /pet reload               -> Reload the configuration
+# /petadmin view <player>   -> View a player's pet manager
+# -----------------------------------------------------------------------------
+# PLACEHOLDER API VARIABLES
+# %simplepets_name_<pet_id>%   -> Display name
+# %simplepets_rarity_<pet_id>% -> Rarity
+# %simplepets_bonus_<pet_id>%  -> Sell bonus (e.g. "50")
+# %simplepets_earned_<pet_id>% -> Total earnings from this pet type (Legacy)
+# %simplepets_total_bonus%     -> Total active pet bonus
+# %simplepets_earned%          -> Total earnings from all pets
+# -----------------------------------------------------------------------------
+
+database:
+  type: SQLITE
+  host: localhost
+  port: 3306
+  database: simplepets
+  username: root
+  password: password
+  pool-size: 10
+
+gui:
+  title: "<gradient:#ff0000:#00ff00>Pet Manager</gradient>" # MiniMessage support
+  rows: 6
+filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    hide-tooltip: true
+    model-data: 0
+buttons:
+    next-page:
+      slot: 53
+      material: LIME_SHULKER_BOX
+      name: "<green>Next Page</green>"
+      lore: []
+      model-data: 0
+    previous-page:
+      slot: 45
+      material: RED_SHULKER_BOX
+      name: "<red>Previous Page</red>"
+      lore: []
+      model-data: 0
+    unequip-all:
+      slot: 49
+      material: TNT
+      name: "<red>Unequip All</red>"
+      lore:
+        - "<gray>Click to remove all pets</gray>"
+      model-data: 0
+    sort:
+      slot: 50
+      material: HOPPER
+      name: "<yellow>Sort: <gold>%mode%</gold></yellow>"
+      lore:
+        - "<gray>Click to change sorting</gray>"
+      model-data: 0
+      modes:
+        HIGHEST_BONUS: "Highest Bonus"
+        LOWEST_BONUS: "Lowest Bonus"
+        NEWEST: "Newest First"
+        OLDEST: "Oldest First"
+active-slots:
+    slots: [12, 13, 14, 15, 16] # Expanded slots
+    unlocked:
+      material: LIME_STAINED_GLASS_PANE
+      name: "<green>Open Slot</green>"
+      lore:
+        - "<gray>Click a pet below to equip!</gray>"
+      model-data: 0
+      hide-tooltip: true
+    locked:
+      material: BARRIER
+      name: "<red>Locked Slot</red>"
+      lore:
+        - "<gray>Rank up to unlock this slot!</gray>"
+      model-data: 0
+      hide-tooltip: true
+storage-slots:
+    slots: [29, 30, 31, 32, 33, 34]
+    unoccupied:
+      material: GRAY_STAINED_GLASS_PANE
+      name: "<gray>Empty Pet Slot</gray>"
+      lore:
+        - "<gray>Collect more pets!</gray>"
+      model-data: 0
+      hide-tooltip: true
+static-items:
+    info_book:
+      slot: 4
+      material: BOOK
+      name: "<aqua>Pet Information</aqua>"
+      lore:
+        - "<gray>Collect pets to earn</gray>"
+        - "<gray>more money from selling!</gray>"
+        - ""
+        - "<yellow>Click for Help</yellow>"
+      model-data: 0
+      hide-tooltip: false
+      command: "say %player% clicked the info book!"
+
+pet-placement:
+  distance-behind: 2.5
+  gap-between: 1.3
+  side-height-offset: 0.5
+  v-shape-depth: 1.0 # For 4th and 5th pets
+
+hologram:
+  enabled: true
+  height-offset: 1.2
+  background-color: "0,0,0,0"
+  lines:
+    - "<green>+%bonus%% Sell Value</green>"
+
+rarities:
+  COMMON:
+    display: "<green>Common</green>"
+    color: "<green>"
+  RARE:
+    display: "<aqua>Rare</aqua>"
+    color: "<aqua>"
+  EPIC:
+    display: "<purple>Epic</purple>"
+    color: "<purple>"
+  LEGENDARY:
+    display: "<red>Legendary</red>"
+    color: "<red>"
+  MYTHICAL:
+    display: "<light_purple>Mythical</light_purple>"
+    color: "<light_purple>"
+
+pets:
+  good_cubee:
+    display: "<green>Good Cubee</green>"
+    item: GOLDEN_HORSE_ARMOR
+    model-id: "cubee-good"
+    percent-bonus: 0.0
+    rarity: COMMON
+    model-data: 0
+    lore:
+      - "<gray>A friendly block companion.</gray>"
+grass_cubee:
+    display: "<dark_green>Grass Cubee</dark_green>"
+    item: GOLDEN_HORSE_ARMOR
+    model-id: "cubee-grass"
+    percent-bonus: 10.0
+    rarity: COMMON
+    model-data: 0
+    lore:
+      - "<gray>Blends in with nature.</gray>"
+stone_cubee:
+    display: "<dark_gray>Stone Cubee</dark_gray>"
+    item: GOLDEN_HORSE_ARMOR
+    model-id: "cubee-stone"
+    percent-bonus: 10.0
+    rarity: COMMON
+    model-data: 0
+    lore:
+      - "<gray>Solid as a rock.</gray>"
+water_cubee:
+    display: "<aqua>Water Cubee</aqua>"
+    item: GOLDEN_HORSE_ARMOR
+    model-id: "cubee-water"
+    percent-bonus: 20.0
+    rarity: RARE
+    model-data: 0
+    lore:
+      - "<gray>Slippery and wet.</gray>"
+fire_cubee:
+    display: "<red>Fire Cubee</red>"
+    item: GOLDEN_HORSE_ARMOR
+    model-id: "cubee-fire"
+    percent-bonus: 50.0
+    rarity: RARE
+    model-data: 0
+    lore:
+      - "<gray>Hot to the touch.</gray>"
+skeleton_cubee:
+    display: "<gray>Skeleton Cubee</gray>"
+    item: GOLDEN_HORSE_ARMOR
+    model-id: "cubee-skeleton"
+    percent-bonus: 50.0
+    rarity: RARE
+    model-data: 0
+    lore:
+      - "<gray>Spooky scary cubee.</gray>"
+tnt_cubee:
+    display: "<red>TNT Cubee</red>"
+    item: GOLDEN_HORSE_ARMOR
+    model-id: "cubee-tnt"
+    percent-bonus: 100.0
+    rarity: EPIC
+    model-data: 0
+    lore:
+      - "<gray>Explosive personality.</gray>"
+evil_cubee:
+    display: "<dark_red>Evil Cubee</dark_red>"
+    item: GOLDEN_HORSE_ARMOR
+    model-id: "cubee-evil"
+    percent-bonus: 150.0
+    rarity: LEGENDARY
+    model-data: 0
+    lore:
+      - "<gray>Pure concentrated evil.</gray>"

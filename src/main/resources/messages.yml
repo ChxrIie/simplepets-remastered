@@ -1,0 +1,30 @@
+prefix: "<gradient:#00AAFF:#00FFAA><bold>SimplePets</bold></gradient> <gray>»</gray> "
+no-permission: "<red>You do not have permission to use this command.</red>"
+players-only: "<red>Only players can use this command.</red>"
+invalid-usage: "<red>Invalid usage. Try: <yellow>/pet help</yellow></red>"
+player-not-found: "<red>Player not found.</red>"
+invalid-pet-id: "<red>Invalid Pet ID.</red>"
+
+command-give-success: "<green>Successfully gave <yellow>%pet%</yellow> to <aqua>%player%</aqua>!</green>"
+command-reload-success: "<green>Configuration reloaded successfully!</green>"
+
+# GUI Messages
+gui-pet-equipped: "<green>Equipped <yellow>%pet%</yellow>!</green>"
+gui-pet-unequipped: "<yellow>Unequipped pet.</yellow>"
+gui-pet-removed: "<red>Removed <yellow>%pet%</yellow> from <aqua>%player%</aqua>!</red>"
+gui-pet-received: "<green>You received a new pet: <yellow>%pet%</yellow>!</green>"
+gui-slot-locked: "<red>This slot is locked! Rank up to unlock it.</red>"
+gui-no-free-slots: "<red>You have no free slots to equip this pet!</red>"
+gui-click-to-remove: "<red>Double-click to remove this pet safely.</red>"
+
+# Sell Command
+sell-no-items: "<red>No sellable items found in your inventory.</red>"
+sell-success: "<green><bold>SOLD!</bold> <gray>You sold <white>%amount%</white> items for <green>$%total%</green>!</gray>"
+
+# Pet Lore (Use %bonus%, %rarity%, %earnings%)
+pet-item-sell-bonus: "<gray>Sell Bonus: <green>+%bonus%%</green></gray>"
+pet-item-earnings: "<gray>Earnings: <gold>$%earnings%</gold></gray>"
+
+# Visibility Messages
+pets-shown: "<green>You can now see other players' pets.</green>"
+pets-hidden: "<yellow>You have hidden other players' pets.</yellow>"

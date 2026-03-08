@@ -1,0 +1,26 @@
+gui:
+  title: "<green><bold>Sell Items</bold>"
+  size: 54
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    # Slots to fill with this item (e.g. the bottom row except buttons)
+    slots: [45, 46, 47, 48, 50, 51, 52]
+  buttons:
+    confirm:
+      slot: 49
+      material: EMERALD_BLOCK
+      name: "<green><bold>CONFIRM SELL</bold>"
+      lore:
+        - "<gray>Click to sell all items</gray>"
+        - "<gray>in this inventory.</gray>"
+    cancel:
+      slot: 53
+      material: BARRIER
+      name: "<red><bold>CANCEL</bold>"
+      lore:
+        - "<gray>Click to close.</gray>"
+
+messages:
+  sold-title: "<green>Sold!</green>"
+  sold-subtitle: "<gray>Sold <white>%amount%</white> items for <green>$%total%</green></gray>"

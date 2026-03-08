@@ -1,0 +1,30 @@
+name: SimplePets
+version: ${project.version}
+main: dev.actiongenius.simplepets.SimplePets
+api-version: 1.21
+authors: [ActionGenius]
+depend: [Vault, ShopGUIPlus]
+softdepend: [AxBoosters, PlaceholderAPI, ZithiumCollectors, DeluxeSellwands, RoseStacker]
+commands:
+  pet:
+    description: Main pet command
+    aliases: [pets]
+  petadmin:
+    description: Admin command for pets
+    permission: simplepets.admin
+  sell:
+    description: Open the sell GUI
+    aliases: [sellgui]
+    permission: simplepets.sell
+permissions:
+  # Permissions updated to match checks in GuiManager.java (pet.slots.*)
+  pet.slots.1:
+    default: true
+  pet.slots.2:
+    default: op
+  pet.slots.3:
+    default: op
+  simplepets.admin:
+    default: op
+  simplepets.sell:
+    default: true
